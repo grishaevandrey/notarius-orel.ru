@@ -1,0 +1,19 @@
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.php
+php_value error_reporting 7
+php_value session.save_path "/tmp"
+
+#Options FollowSymLinks
+RewriteEngine On
+RewriteBase /
+
+#RewriteCond %{HTTP_HOST} ^www.potolkiorel.ru
+#RewriteRule (.*) http://potolkiorel.ru/$1 [R=301,L]
+#RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php\ HTTP/
+#RewriteRule ^index\.php$ http://potolkiorel.ru/ [R=301,L]
+
+RewriteRule ^chpu/([^/]+)/([^/]+)/?$ chpu.php?public_item_id=$2&public_cat_id=$1
+RewriteRule ^chpu/([^/]+)/?$ chpu.php?public_cat_id=$1
+
+RewriteRule ^articles/([^/]+)/?$ stati_art.php?id_public=$1
+RewriteRule ^novosti/([^/]+)/?$ novosti.php?id_news=$1
